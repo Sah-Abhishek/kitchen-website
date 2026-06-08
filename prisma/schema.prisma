@@ -1,0 +1,45 @@
+// Myfamily Kitchen — data model (PostgreSQL on Neon)
+// Run `npx prisma db push` to create these tables, then `npx prisma db seed`.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+// One editable menu item. The public "Today's Menu" page shows items whose
+// `dayOfWeek` matches the current day and that are marked `available`.
+model MenuItem {
+  id        String   @id @default(cuid())
+  dayOfWeek Int // 0 = Sunday ... 6 = Saturday
+  category  String // "Breakfast" | "Lunch" | "Dinner"
+  name      String
+  priceInr  Int? // price in whole rupees; null = "ask"/not priced
+  isVeg     Boolean  @default(true)
+  available Boolean  @default(true)
+  sortOrder Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@index([dayOfWeek, category])
+}
+
+// Single-row table holding site-wide switches the admin controls.
+model Settings {
+  id           Int      @id @default(1)
+  isShopOpen   Boolean  @default(true)
+  todayNote    String?  // optional banner shown on the public menu
+  deliveryNote String?
+  updatedAt    DateTime @updatedAt
+}
+
+// Admin-managed images, keyed by a fixed "slot" the site reads.
+// Slots: hero1..hero4, about, sourcing, servicesDish, spice
+model SiteImage {
+  slot      String   @id
+  url       String
+  caption   String?
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: #f7f1e6;
+  color: #241910;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #bf6516;
+  color: #fff;
+}
+
+/* Thin, warm scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #efe5d4;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8c6a8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bf6516;
+}
+
+/* Press feedback for any interactive element using this class */
+.press {
+  transition: transform 160ms var(--ease-out-strong);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Hover-capable devices only */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition: transform 280ms var(--ease-out-strong),
+      border-color 280ms var(--ease-out-strong),
+      background-color 280ms var(--ease-out-strong);
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

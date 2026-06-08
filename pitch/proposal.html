@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Myfamily Kitchen — Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f7f1e6; --linen:#efe5d4; --ink:#241910; --cream:#2a1d12;
+    --muted:#6f6151; --saffron:#bf6516; --turmeric:#a8540f; --leaf:#4f6b46;
+    --line:rgba(36,25,16,.12);
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+    --sans:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  html,body{margin:0;padding:0;}
+  body{font-family:var(--sans); color:var(--ink); background:var(--paper);}
+  @page{ size:A4; margin:0; }
+
+  .page{
+    position:relative; width:210mm; height:297mm; overflow:hidden;
+    background:var(--paper); page-break-after:always; padding:20mm 18mm;
+  }
+  .page:last-child{ page-break-after:auto; }
+  .page.linen{ background:var(--linen); }
+
+  /* type */
+  h1,h2,h3{ font-family:var(--serif); font-weight:400; color:var(--cream); margin:0; letter-spacing:-.01em; }
+  .eyebrow{ font-size:9.5pt; letter-spacing:.24em; text-transform:uppercase; color:var(--saffron); margin:0 0 10px; font-weight:600; }
+  p{ line-height:1.6; color:#4a3d30; margin:0 0 12px; font-size:11pt; }
+  .lead{ font-size:12.5pt; color:#3c3024; }
+  .muted{ color:var(--muted); }
+  .italic{ font-style:italic; color:var(--saffron); }
+
+  /* brand */
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .mark{ width:30px; height:30px; border-radius:999px; background:var(--saffron); color:var(--paper);
+    font-family:var(--serif); font-weight:600; font-size:17px; display:flex; align-items:center; justify-content:center; }
+  .brand .name{ font-family:var(--serif); font-size:15pt; color:var(--cream); }
+
+  .rule{ height:2px; width:54px; background:var(--saffron); border:0; margin:0 0 22px; }
+
+  /* device frame for screenshots */
+  .device{ border-radius:14px; overflow:hidden; border:1px solid var(--line);
+    box-shadow:0 22px 50px -24px rgba(36,25,16,.45); background:#fff; }
+  .device img{ display:block; width:100%; height:auto; }
+  .cap{ font-size:9pt; color:var(--muted); margin-top:8px; text-align:center; }
+
+  /* phone mockup — frames a single viewport-only mobile screen */
+  .phone{ position:relative; width:100%; max-width:54mm; margin:0 auto; padding:7px 6px;
+    background:#241910; border-radius:26px; box-shadow:0 24px 48px -22px rgba(36,25,16,.5); }
+  .phone .screen{ border-radius:19px; overflow:hidden; background:#fff; }
+  .phone .screen img{ display:block; width:100%; height:auto; }
+  .phone::before{ content:""; position:absolute; top:11px; left:50%; transform:translateX(-50%);
+    width:30px; height:4px; border-radius:99px; background:rgba(247,241,230,.42); z-index:2; }
+
+  .badge{ display:inline-block; font-size:8.5pt; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--turmeric); background:rgba(191,101,22,.12); border:1px solid rgba(191,101,22,.25);
+    padding:4px 10px; border-radius:999px; }
+  .badge.green{ color:var(--leaf); background:rgba(79,107,70,.12); border-color:rgba(79,107,70,.25); }
+
+  /* layout helpers */
+  .row{ display:flex; gap:26px; }
+  .col{ flex:1; }
+  .grid3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+  .feat{ }
+  .feat .n{ font-family:var(--serif); font-size:15pt; color:var(--saffron); }
+  .feat h3{ font-size:12.5pt; margin:6px 0 4px; }
+  .feat p{ font-size:9.8pt; margin:0; color:var(--muted); line-height:1.5; }
+
+  ul.checks{ list-style:none; margin:0; padding:0; }
+  ul.checks li{ position:relative; padding-left:22px; margin:0 0 11px; font-size:10.5pt; color:#3c3024; line-height:1.45; }
+  ul.checks li::before{ content:""; position:absolute; left:0; top:5px; width:12px; height:12px; border-radius:3px;
+    background:var(--saffron); }
+  ul.checks li b{ color:var(--cream); font-weight:600; }
+
+  .foot{ position:absolute; left:18mm; right:18mm; bottom:12mm; display:flex; justify-content:space-between;
+    align-items:center; font-size:8.5pt; color:var(--muted); border-top:1px solid var(--line); padding-top:8px; }
+
+  .pill{ display:inline-block; background:#fff; border:1px solid var(--line); border-radius:999px;
+    padding:8px 14px; font-size:10pt; color:var(--cream); margin:4px 6px 0 0; }
+
+  /* cost table */
+  .cost{ width:100%; border-collapse:collapse; margin-top:6px; }
+  .cost td{ padding:13px 4px; border-bottom:1px solid var(--line); font-size:11pt; vertical-align:middle; }
+  .cost tr:last-child td{ border-bottom:0; }
+  .cost .item{ color:var(--cream); font-weight:500; }
+  .cost .free{ color:var(--leaf); font-weight:600; text-align:right; }
+  .cost .amt{ color:var(--cream); font-weight:600; text-align:right; }
+
+  .softcard{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
+  .glow{ position:absolute; border-radius:999px; filter:blur(60px); opacity:.5; }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="page">
+  <div class="glow" style="width:340px;height:340px;left:-120px;top:60px;background:radial-gradient(circle,rgba(191,101,22,.22),transparent 70%);"></div>
+  <div class="glow" style="width:380px;height:380px;right:-130px;bottom:40px;background:radial-gradient(circle,rgba(168,84,15,.16),transparent 70%);"></div>
+
+  <div class="brand"><div class="mark">M</div><div class="name">Myfamily Kitchen</div></div>
+
+  <div style="margin-top:78mm;">
+    <p class="eyebrow">Website &amp; Digital Kitchen · Proposal</p>
+    <h1 style="font-size:46pt; line-height:1.04;">A modern home<br/>for home-style food</h1>
+    <p style="font-family:var(--serif); font-style:italic; font-size:22pt; color:var(--saffron); margin-top:14px;">
+      “Food made from the heart.”
+    </p>
+    <hr class="rule" style="margin-top:26px;">
+    <p class="lead" style="max-width:120mm;">
+      A beautifully crafted website that brings the kitchen online — letting customers
+      see today’s menu and prices, and order in a tap. Built to grow with you, at
+      virtually no running cost.
+    </p>
+  </div>
+
+  <div class="foot">
+    <span>Prepared for Myfamily Kitchen · Noida</span>
+    <span>June 2026</span>
+  </div>
+</section>
+
+<!-- ===================== OVERVIEW ===================== -->
+<section class="page linen">
+  <p class="eyebrow">The idea</p>
+  <h2 style="font-size:30pt; max-width:150mm; line-height:1.1;">Everything customers love about your food — now online</h2>
+  <hr class="rule" style="margin-top:22px;">
+  <p class="lead" style="max-width:155mm;">
+    Today, your menu lives on WhatsApp and word of mouth. This project gives Myfamily
+    Kitchen a polished home on the web: a fast, modern site that tells your story,
+    shows what’s cooking today with prices, and makes ordering effortless —
+    all while keeping the warm, home-made feeling that sets you apart.
+  </p>
+
+  <div class="grid3" style="margin-top:34px;">
+    <div class="feat">
+      <div class="n">01</div>
+      <h3>A website with soul</h3>
+      <p>A warm, modern design with smooth motion and real food photography — as inviting as the meals themselves.</p>
+    </div>
+    <div class="feat">
+      <div class="n">02</div>
+      <h3>Today’s live menu</h3>
+      <p>Customers always see the right dishes and prices for the day, plus whether the kitchen is open.</p>
+    </div>
+    <div class="feat">
+      <div class="n">03</div>
+      <h3>Your own control panel</h3>
+      <p>A planned next step: update the menu, prices, photos and open/closed status yourself — no developer needed.</p>
+    </div>
+  </div>
+
+  <div class="softcard" style="margin-top:30px;">
+    <p style="margin:0;"><b style="color:var(--cream);">In short —</b> a website that looks the part,
+    a menu that stays current on its own, and a simple way to run it all yourself, with
+    <b style="color:var(--leaf);">no monthly software bills.</b></p>
+  </div>
+
+  <div class="foot"><span>Myfamily Kitchen · Proposal</span><span>2</span></div>
+</section>
+
+<!-- ===================== THE WEBSITE ===================== -->
+<section class="page">
+  <p class="eyebrow">The website</p>
+  <h2 style="font-size:28pt; max-width:150mm;">A first impression as good as the food</h2>
+  <p class="muted" style="margin-top:10px; max-width:150mm;">The public site is live and ready — here’s the welcome your customers see.</p>
+
+  <div class="device" style="margin-top:18px;">
+    <img src="assets/home.png" alt="Home page" />
+  </div>
+
+  <div class="grid3" style="margin-top:26px;">
+    <div class="feat"><h3>Modern &amp; animated</h3><p>Elegant typography, gentle parallax and a sliding photo gallery that feels alive.</p></div>
+    <div class="feat"><h3>Works everywhere</h3><p>Looks beautiful on phones, tablets and desktops — most customers will visit on mobile.</p></div>
+    <div class="feat"><h3>Tells your story</h3><p>About, Why Us, Services, Menu and Contact — your sourcing, care and quality, all in one place.</p></div>
+  </div>
+
+  <div class="foot"><span>Myfamily Kitchen · Proposal</span><span>3</span></div>
+</section>
+
+<!-- ===================== TODAY'S MENU ===================== -->
+<section class="page linen">
+  <p class="eyebrow">Today’s menu</p>
+  <h2 style="font-size:28pt; max-width:150mm;">The menu that updates itself</h2>
+  <hr class="rule" style="margin-top:20px;">
+
+  <div class="row" style="margin-top:6px;">
+    <div class="col" style="flex:1.05;">
+      <p class="lead">A dedicated <b style="color:var(--cream);">Today’s Menu &amp; Prices</b> page shows
+      exactly what’s available right now — so customers never have to ask.</p>
+      <ul class="checks">
+        <li>Dishes grouped into <b>Breakfast, Lunch &amp; Dinner</b>, each with its price</li>
+        <li>A clear <b>Open / Closed</b> banner so people know when you’re taking orders</li>
+        <li>Green &amp; red markers for <b>veg / non-veg</b> at a glance</li>
+        <li>An optional <b>“today’s special”</b> note for festivals or seasonal dishes</li>
+        <li>One tap to <b>order on WhatsApp</b> — no app, no friction</li>
+        <li>The menu <b>changes with the day automatically</b> — Monday shows Monday’s food</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.95;">
+      <div class="device"><img src="assets/menu.png" alt="Today's menu page" /></div>
+      <p class="cap">The live “Today’s Menu &amp; Prices” page</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Myfamily Kitchen · Proposal</span><span>4</span></div>
+</section>
+
+<!-- ===================== MOBILE SHOWCASE ===================== -->
+<section class="page">
+  <p class="eyebrow">On the phone</p>
+  <h2 style="font-size:28pt; max-width:155mm;">Made for the screen most customers use</h2>
+  <p class="muted" style="margin-top:10px; max-width:158mm;">
+    Most people will open Myfamily Kitchen on their phone — so every page is designed
+    mobile-first. Here is exactly what they’ll see, just as it looks in the hand.
+  </p>
+
+  <div class="row" style="margin-top:26px; gap:14px; align-items:flex-start;">
+    <div class="col" style="text-align:center;">
+      <div class="phone"><div class="screen"><img src="assets/m-home.png" alt="Home page on a phone" /></div></div>
+      <p class="cap">Home — “Food made from the heart”</p>
+    </div>
+    <div class="col" style="text-align:center;">
+      <div class="phone"><div class="screen"><img src="assets/m-menu.png" alt="Today's menu on a phone" /></div></div>
+      <p class="cap">Today’s Menu &amp; Prices</p>
+    </div>
+    <div class="col" style="text-align:center;">
+      <div class="phone"><div class="screen"><img src="assets/m-admin.png" alt="Control panel on a phone" /></div></div>
+      <p class="cap">The control panel · <span style="color:var(--turmeric);">planned next</span></p>
+    </div>
+  </div>
+
+  <div class="softcard" style="margin-top:28px;">
+    <span class="badge">Planned · Next phase</span>
+    <p style="margin:12px 0 0;"><b style="color:var(--cream);">Install it like an app.</b>
+    In the next phase we’ll turn the control panel into an installable app (a “PWA”) — you’d
+    simply add it to your home screen and open it like any other app on your phone. No app store,
+    no download fees. Running the kitchen online becomes a single tap away.</p>
+  </div>
+
+  <div class="foot"><span>Myfamily Kitchen · Proposal</span><span>5</span></div>
+</section>
+
+<!-- ===================== ADMIN INTRO (FUTURE) ===================== -->
+<section class="page">
+  <span class="badge">Planned · Next phase</span>
+  <h2 style="font-size:28pt; max-width:155mm; margin-top:14px;">A simple control panel, made for you</h2>
+  <p class="muted" style="margin-top:10px; max-width:155mm;">
+    The next step we propose: a private, password-protected dashboard so you can run the
+    whole site yourself. Below is a preview of how it will look and work.
+  </p>
+
+  <div class="device" style="margin-top:16px;">
+    <img src="assets/admin-dash.png" alt="Admin dashboard preview" />
+  </div>
+
+  <div class="row" style="margin-top:22px;">
+    <div class="col">
+      <div class="feat"><h3>Open or closed in one tap</h3>
+        <p class="muted" style="font-size:10pt;">Flip a single switch and the public menu instantly shows whether you’re taking orders today.</p></div>
+    </div>
+    <div class="col">
+      <div class="feat"><h3>Post a note for the day</h3>
+        <p class="muted" style="font-size:10pt;">Announce a festival thali or a sold-out item with a friendly banner — in seconds.</p></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Myfamily Kitchen · Proposal — preview of planned feature</span><span>6</span></div>
+</section>
+
+<!-- ===================== ADMIN MENU (FUTURE) ===================== -->
+<section class="page linen">
+  <span class="badge">Planned · Next phase</span>
+  <h2 style="font-size:28pt; max-width:155mm; margin-top:14px;">Edit the menu &amp; prices yourself</h2>
+
+  <div class="row" style="margin-top:16px;">
+    <div class="col" style="flex:.92;">
+      <div class="device"><img src="assets/admin-menu.png" alt="Menu editor preview" /></div>
+      <p class="cap">Preview · Menu &amp; Prices editor</p>
+    </div>
+    <div class="col" style="flex:1.08;">
+      <p class="lead">Changing the menu will be as easy as filling in a form — no technical
+      knowledge, no waiting on anyone.</p>
+      <ul class="checks">
+        <li><b>Add a dish</b> for any day with a name and price</li>
+        <li><b>Edit a price</b> or rename a dish, then hit Save</li>
+        <li>Mark items <b>veg</b> or temporarily <b>hide</b> them when sold out</li>
+        <li>Organise by <b>Breakfast, Lunch or Dinner</b></li>
+        <li>Changes appear on the public menu <b>immediately</b></li>
+      </ul>
+      <div class="softcard" style="margin-top:14px;">
+        <p style="margin:0; font-size:10pt;">Think of it like editing a WhatsApp message —
+        but it updates your whole website at once.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Myfamily Kitchen · Proposal — preview of planned feature</span><span>7</span></div>
+</section>
+
+<!-- ===================== ADMIN IMAGES (FUTURE) ===================== -->
+<section class="page">
+  <span class="badge">Planned · Next phase</span>
+  <h2 style="font-size:28pt; max-width:155mm; margin-top:14px;">Fresh photos, whenever you like</h2>
+
+  <div class="row" style="margin-top:16px;">
+    <div class="col" style="flex:1.08;">
+      <p class="lead">Keep the site looking fresh by swapping in your own food photography
+      at any time.</p>
+      <ul class="checks">
+        <li>Replace the <b>homepage gallery</b> photos with your real dishes</li>
+        <li>Update the <b>About, Services and feature</b> images</li>
+        <li>Upload straight from your <b>phone or computer</b></li>
+        <li>Revert to the default photo anytime with one click</li>
+      </ul>
+      <p class="muted" style="font-size:10pt;">Great photos sell food — this keeps the
+      website matching what’s actually on the stove this week.</p>
+    </div>
+    <div class="col" style="flex:.92;">
+      <div class="device"><img src="assets/admin-images.png" alt="Image manager preview" /></div>
+      <p class="cap">Preview · Image manager</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Myfamily Kitchen · Proposal — preview of planned feature</span><span>8</span></div>
+</section>
+
+<!-- ===================== COSTS ===================== -->
+<section class="page linen">
+  <p class="eyebrow">Running costs</p>
+  <h2 style="font-size:30pt; max-width:150mm;">Beautiful — and practically free to run</h2>
+  <hr class="rule" style="margin-top:22px;">
+  <p class="lead" style="max-width:155mm;">
+    There’s no expensive infrastructure behind this. No servers to rent, no monthly
+    software subscriptions. The whole site — and the future control panel — runs
+    comfortably on free plans for a business of this size.
+  </p>
+
+  <div class="softcard" style="margin-top:20px; padding:8px 24px;">
+    <table class="cost">
+      <tr><td class="item">Website hosting</td><td class="free">Free</td></tr>
+      <tr><td class="item">Today’s menu &amp; live updates</td><td class="free">Free</td></tr>
+      <tr><td class="item">Storing menu, prices &amp; photos</td><td class="free">Free</td></tr>
+      <tr><td class="item">Future admin control panel</td><td class="free">Free</td></tr>
+      <tr><td class="item">Your domain name <span class="muted" style="font-weight:400;">(myfamilykitchen.in — already owned)</span></td><td class="amt">≈ ₹900 / year</td></tr>
+    </table>
+  </div>
+
+  <p style="margin-top:22px; max-width:155mm;">
+    In other words, the <b style="color:var(--cream);">only ongoing cost is the domain you
+    already pay for.</b> Everything scales as you grow — if the kitchen becomes much busier
+    one day, the plans grow with it, gently and affordably.
+  </p>
+
+  <div class="foot"><span>Myfamily Kitchen · Proposal</span><span>9</span></div>
+</section>
+
+<!-- ===================== CLOSING ===================== -->
+<section class="page">
+  <div class="glow" style="width:360px;height:360px;right:-120px;top:30px;background:radial-gradient(circle,rgba(191,101,22,.18),transparent 70%);"></div>
+
+  <div class="brand"><div class="mark">M</div><div class="name">Myfamily Kitchen</div></div>
+
+  <div style="margin-top:30mm;">
+    <p class="eyebrow">The plan</p>
+    <h2 style="font-size:30pt; max-width:150mm; line-height:1.1;">Live today, growing tomorrow</h2>
+
+    <div class="row" style="margin-top:26px;">
+      <div class="col softcard">
+        <span class="badge green">Phase 1 · Ready now</span>
+        <h3 style="font-size:15pt; margin:12px 0 6px;">The website</h3>
+        <p style="font-size:10pt; margin:0;" class="muted">Modern site, today’s menu &amp; prices,
+        WhatsApp ordering — all built and ready to go live on your domain.</p>
+      </div>
+      <div class="col softcard">
+        <span class="badge">Phase 2 · Proposed next</span>
+        <h3 style="font-size:15pt; margin:12px 0 6px;">Your control panel</h3>
+        <p style="font-size:10pt; margin:0;" class="muted">The private dashboard to manage menu,
+        prices, photos and open/closed status — entirely on your own.</p>
+      </div>
+    </div>
+
+    <div class="softcard" style="margin-top:24px;">
+      <p style="margin:0;"><b style="color:var(--cream);">Made to fit you.</b> Nothing here is set in
+      stone — we can tailor it to your needs as we go: a small new feature, a change of wording,
+      an extra section or different photos. Just tell us what you’d like, and we’ll shape it around
+      how you run the kitchen.</p>
+    </div>
+
+    <hr class="rule" style="margin:28px 0 20px;">
+    <p class="lead" style="max-width:150mm;">We’d love to bring Myfamily Kitchen online — beautifully,
+    and on your terms. Let’s talk about going live.</p>
+
+    <div style="margin-top:14px;">
+      <span class="pill">☎ +91 9142483627</span>
+      <span class="pill">✉ abhisheksah3333@gmail.com</span>
+    </div>
+  </div>
+
+  <div class="foot"><span>Food made from the heart.</span><span>Myfamily Kitchen · 2026</span></div>
+</section>
+
+</body>
+</html>
